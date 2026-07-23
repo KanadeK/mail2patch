@@ -1,0 +1,54 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      MAIL2PATCH_EXPECTED_AUTHOR: KanadeK
+      MAIL2PATCH_EXPECTED_EMAIL: 121669563+KanadeK@users.noreply.github.com
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            requirements-dev.lock
+      - name: Install locked direct dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Verify tag matches package version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${GITHUB_REF_NAME}" = "v$(python -c 'import mail2patch; print(mail2patch.__version__)')"
+      - name: Run full quality gate
+        run: python scripts/verify.py
+      - name: Generate actual offline demo
+        run: python scripts/demo.py
+      - name: Package and smoke-test assets
+        run: python scripts/package_release.py
+      - name: Run release gate
+        run: python scripts/release_check.py
+      - name: Create GitHub Release with checksummed assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "${GITHUB_REF_NAME}"
+          dist-release/*
+          --verify-tag
+          --title "${GITHUB_REF_NAME}"
+          --generate-notes
+

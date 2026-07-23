@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Python 3.12 / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            requirements-dev.lock
+      - name: Install locked direct dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: python -m ruff check .
+      - name: Check formatting
+        run: python -m ruff format --check .
+      - name: Type check
+        run: python -m mypy src scripts
+      - name: Test with coverage
+        run: >-
+          python -m pytest -q
+          --cov=src
+          --cov-report=term-missing
+          --cov-report=xml:test-results/coverage.xml
+          --cov-fail-under=80
+      - name: Build distributions
+        run: python -m build
+      - name: Build Docker demo image
+        if: runner.os == 'Linux'
+        run: docker build --file docker/Dockerfile --tag mail2patch:ci .
+      - name: Smoke-test Docker health endpoint
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          container_id="$(docker run --detach --publish 127.0.0.1:8765:8765 mail2patch:ci)"
+          trap 'docker rm --force "${container_id}" >/dev/null' EXIT
+          for attempt in $(seq 1 45); do
+            status="$(docker inspect --format '{{.State.Health.Status}}' "${container_id}")"
+            if [ "${status}" = "healthy" ]; then
+              python -c "import urllib.request; assert b'\"status\":\"ok\"' in urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=3).read()"
+              exit 0
+            fi
+            if [ "${status}" = "unhealthy" ]; then
+              docker logs "${container_id}"
+              exit 1
+            fi
+            sleep 1
+          done
+          docker logs "${container_id}"
+          exit 1
+      - name: Run offline demo
+        if: runner.os == 'Linux'
+        run: python scripts/demo.py
+      - name: Package and verify release assets
+        if: runner.os == 'Linux'
+        run: python scripts/package_release.py
+      - name: Upload coverage evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.os }}
+          path: test-results/coverage.xml
+          if-no-files-found: error
+      - name: Upload demo and package evidence
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mail2patch-release-candidate
+          path: |
+            demo-output/
+            dist-release/
+          if-no-files-found: error

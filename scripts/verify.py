@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 
@@ -21,9 +22,11 @@ def main() -> None:
         "--cov-report=xml:test-results/coverage.xml",
         "--cov-fail-under=80",
     )
-    run("-m", "build")
+    build_args = ["-m", "build"]
+    if os.environ.get("MAIL2PATCH_BUILD_NO_ISOLATION") == "1":
+        build_args.append("--no-isolation")
+    run(*build_args)
 
 
 if __name__ == "__main__":
     main()
-

@@ -1,0 +1,18 @@
+services:
+  mail2patch:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "127.0.0.1:8765:8765"
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - mail2patch-data:/data
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  mail2patch-data:
+

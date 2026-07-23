@@ -62,6 +62,9 @@ def _run(
     timeout_seconds: int,
 ) -> CommandEvidence:
     environment = os.environ.copy()
+    for key in tuple(environment):
+        if key.startswith("COV_CORE_") or key == "COVERAGE_PROCESS_START":
+            environment.pop(key)
     environment.update(
         {
             "PYTHONDONTWRITEBYTECODE": "1",

@@ -70,7 +70,7 @@ files = ["src", "scripts"]
 exclude = ["examples/fixture_app"]
 
 [tool.pytest.ini_options]
-addopts = "-ra --strict-config --strict-markers"
+addopts = "-ra --strict-config --strict-markers --basetemp=.pytest-tmp"
 testpaths = ["tests"]
 markers = [
   "e2e: complete user-facing workflows",

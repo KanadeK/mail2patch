@@ -24,6 +24,11 @@ class ProposalStatus(StrEnum):
     PR_CREATED = "pr-created"
 
 
+class PullRequestMode(StrEnum):
+    LOCAL = "local"
+    GITHUB = "github"
+
+
 class AttachmentMetadata(FrozenModel):
     filename: str = Field(min_length=1, max_length=255)
     content_type: str = Field(min_length=1, max_length=127)
@@ -163,6 +168,7 @@ class PatchProposal(FrozenModel):
     status: ProposalStatus = ProposalStatus.PROPOSED
     approval: Approval | None = None
     pull_request_url: str | None = None
+    remote_url: str | None = None
 
     @model_validator(mode="after")
     def validate_test_evidence(self) -> PatchProposal:
@@ -173,6 +179,13 @@ class PatchProposal(FrozenModel):
         if self.after.exit_code != 0:
             raise ValueError("candidate evidence must show the target test passing after the patch")
         return self
+
+
+class PullRequestResult(FrozenModel):
+    mode: PullRequestMode
+    url: str
+    artifact_path: str | None = None
+    proposal: PatchProposal
 
 
 class AuditEvent(FrozenModel):

@@ -9,6 +9,7 @@ import tomllib
 from collections.abc import Callable, Sequence
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -35,6 +36,23 @@ class PatchRule(BaseModel):
     before: str = Field(min_length=1)
     after: str = Field(min_length=1)
     test_command: tuple[str, ...] = Field(min_length=2)
+
+
+def _sanitize_remote_url(value: str) -> str | None:
+    clean = value.strip()
+    if not clean:
+        return None
+    if clean.startswith("git@") and ":" in clean:
+        return clean
+    parsed = urlsplit(clean)
+    if parsed.scheme in {"http", "https"} and parsed.hostname:
+        host = parsed.hostname
+        if parsed.port:
+            host = f"{host}:{parsed.port}"
+        return urlunsplit((parsed.scheme, host, parsed.path, parsed.query, ""))
+    if parsed.scheme == "ssh" and parsed.hostname and parsed.password is None:
+        return clean
+    return None
 
 
 def _run(
@@ -173,6 +191,8 @@ class GitCandidateAdapter:
             raise CandidateValidationError(f"candidate path already exists: {destination}")
         if progress:
             progress(f"cloning {source.name} into isolated candidate workspace")
+        source_remote_result = self._git(source, "remote", "get-url", "origin", check=False)
+        remote_url = _sanitize_remote_url(source_remote_result.stdout)
         clone = subprocess.run(
             [
                 self.executable,
@@ -199,6 +219,8 @@ class GitCandidateAdapter:
                 )
             self._git(destination, "config", "user.name", author_name)
             self._git(destination, "config", "user.email", author_email)
+            if remote_url:
+                self._git(destination, "remote", "set-url", "origin", remote_url)
             branch = (
                 f"mail2patch/{safe_slug(case_id, max_length=24)}-"
                 f"{safe_slug(rule.rule_id, max_length=24)}"
@@ -262,6 +284,7 @@ class GitCandidateAdapter:
                 before=before,
                 after=after,
                 created_at=created_at,
+                remote_url=remote_url,
             )
         except Exception:
             if not destination.exists():

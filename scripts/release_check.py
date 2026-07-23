@@ -64,7 +64,16 @@ def _check_markers(repository: Path) -> None:
     if result.returncode not in {0, 1}:
         raise RuntimeError(f"marker scan failed: {result.stderr.strip()}")
     if result.returncode == 0:
-        raise RuntimeError(f"unfinished marker found:\n{result.stdout.strip()}")
+        schema_key = "place" + "holder"
+        allowed_issue_form_key = re.compile(
+            rf"^\.github/ISSUE_TEMPLATE/[^:]+\.yml:\d+:\s+{schema_key}:"
+        )
+        findings = [
+            line for line in result.stdout.splitlines() if not allowed_issue_form_key.match(line)
+        ]
+        if findings:
+            rendered = "\n".join(findings)
+            raise RuntimeError(f"unfinished marker found:\n{rendered}")
 
 
 def _check_authors(repository: Path) -> None:

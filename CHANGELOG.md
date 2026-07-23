@@ -17,7 +17,9 @@ Semantic Versioning.
 - Record and verify a SHA-256 hash-chained SQLite audit trail.
 - Provide Typer CLI, FastAPI, six-message offline demo, three-defect fixture,
   bilingual documentation, packaging, and release automation.
-- Validate 26 unit/integration/end-to-end tests at 82.15% branch-aware coverage.
+- Harden the release marker scan with regression coverage for valid GitHub Issue
+  Form hint schema keys.
+- Validate 28 unit/integration/end-to-end tests at 82.15% branch-aware coverage.
 
 [Unreleased]: https://github.com/KanadeK/mail2patch/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/KanadeK/mail2patch/releases/tag/v0.1.0

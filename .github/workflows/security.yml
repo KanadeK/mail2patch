@@ -31,4 +31,3 @@ jobs:
         run: python -m pip_audit
       - name: Scan tracked files for high-confidence credentials
         run: python scripts/security_scan.py
-

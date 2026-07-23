@@ -1,0 +1,12 @@
+From: Devon Example <devon.customer@example.test>
+To: Support Team <support@example.test>
+Date: Thu, 23 Jul 2026 10:00:00 +0800
+Message-ID: <timezone-004@example.test>
+Subject: Configuration help for the timezone
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Which environment variable controls the timezone setting in a local install?
+We want Asia/Shanghai without changing application code.
+

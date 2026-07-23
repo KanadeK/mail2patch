@@ -1,0 +1,93 @@
+From synthetic@example.test Thu Jul 23 09:10:00 2026
+From: Alice Example <alice.customer@example.test>
+To: Support Team <support@example.test>
+Date: Thu, 23 Jul 2026 09:10:00 +0800
+Message-ID: <pagination-001@example.test>
+Subject: Bug: pagination drops the final row
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Our item endpoint returns one row instead of two on the second page.
+You can reply to alice.customer@example.test. Test token=synthetic-secret-314159.
+
+Steps to reproduce:
+1. Start fixture-app 1.0.
+2. Load the items alpha, bravo, charlie, delta, echo.
+3. Request page 2 with page_size 2.
+Expected: the response contains charlie and delta.
+Actual: the response contains only charlie.
+Environment: fixture-app 1.0 on Python 3.12, client IP 203.0.113.42
+
+From synthetic@example.test Thu Jul 23 09:25:00 2026
+From: Bob Example <bob.customer@example.test>
+To: Support Team <support@example.test>
+Date: Thu, 23 Jul 2026 09:25:00 +0800
+Message-ID: <admin-role-002@example.test>
+Subject: Bug: uppercase ADMIN role is denied
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+The administrator check appears case-sensitive and denies an uppercase role.
+
+Steps to reproduce:
+1. Start fixture-app 1.0.
+2. Call may_open_admin_console with the role ADMIN.
+3. Observe the access decision.
+Expected: ADMIN is accepted as the administrator role.
+Actual: access denied is returned.
+Environment: fixture-app 1.0 on Python 3.12
+
+From synthetic@example.test Thu Jul 23 09:40:00 2026
+From: Casey Example <casey.customer@example.test>
+To: Support Team <support@example.test>
+Date: Thu, 23 Jul 2026 09:40:00 +0800
+Message-ID: <pricing-003@example.test>
+Subject: Bug: pricing tax total loses decimal precision
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Currency rounding keeps one decimal place, so the displayed tax total is wrong.
+
+Steps to reproduce:
+1. Start fixture-app 1.0.
+2. Calculate pricing for subtotal 11.43 and tax rate 0.08.
+3. Read the returned Decimal total.
+Expected: the tax total is 12.34 with two decimal places.
+Actual: the tax total is 12.3.
+Environment: fixture-app 1.0 on Python 3.12
+
+From synthetic@example.test Thu Jul 23 10:00:00 2026
+From: Devon Example <devon.customer@example.test>
+To: Support Team <support@example.test>
+Date: Thu, 23 Jul 2026 10:00:00 +0800
+Message-ID: <timezone-004@example.test>
+Subject: Configuration help for the timezone
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Which environment variable controls the timezone setting in a local install?
+We want Asia/Shanghai without changing application code.
+
+From synthetic@example.test Thu Jul 23 10:15:00 2026
+From: Erin Example <erin.customer@example.test>
+To: Support Team <support@example.test>
+Date: Thu, 23 Jul 2026 10:15:00 +0800
+Message-ID: <csv-005@example.test>
+Subject: Feature request: CSV issue export
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Please add support for exporting the sanitized issue list as CSV so our
+reporting workflow can read category, status, and created time.
+
+From synthetic@example.test Thu Jul 23 10:30:00 2026
+From: Finley Example <finley.customer@example.test>
+To: Support Team <support@example.test>
+Date: Thu, 23 Jul 2026 10:30:00 +0800
+Message-ID: <unknown-006@example.test>
+Subject: A question about yesterday
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+The screen felt different yesterday. Can someone take a look?
+

@@ -129,6 +129,14 @@ class IssueDraft(FrozenModel):
         return "\n".join(lines) + "\n"
 
 
+class CaseRecord(FrozenModel):
+    case_id: str = Field(min_length=1, max_length=80)
+    message: SupportMessage
+    classification: Classification
+    issue: IssueDraft
+    created_at: datetime
+
+
 class CommandEvidence(FrozenModel):
     exit_code: int
     stdout: str

@@ -1,0 +1,31 @@
+From: Alice Example <alice.customer@example.test>
+To: Support Team <support@example.test>
+Date: Thu, 23 Jul 2026 09:10:00 +0800
+Message-ID: <pagination-001@example.test>
+Subject: Bug: pagination drops the final row
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mail2patch-pagination-boundary"
+
+--mail2patch-pagination-boundary
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Our item endpoint returns one row instead of two on the second page.
+You can reply to alice.customer@example.test. Test token=synthetic-secret-314159.
+
+Steps to reproduce:
+1. Start fixture-app 1.0.
+2. Load the items alpha, bravo, charlie, delta, echo.
+3. Request page 2 with page_size 2.
+Expected: the response contains charlie and delta.
+Actual: the response contains only charlie.
+Environment: fixture-app 1.0 on Python 3.12, client IP 203.0.113.42
+
+--mail2patch-pagination-boundary
+Content-Type: text/plain; name="pagination-trace.txt"
+Content-Disposition: attachment; filename="pagination-trace.txt"
+Content-Transfer-Encoding: base64
+
+cGFnZT0yIHBhZ2Vfc2l6ZT0yIGl0ZW1zPVsiY2hhcmxpZSJdCg==
+--mail2patch-pagination-boundary--
+

@@ -1,0 +1,19 @@
+From: Bob Example <bob.customer@example.test>
+To: Support Team <support@example.test>
+Date: Thu, 23 Jul 2026 09:25:00 +0800
+Message-ID: <admin-role-002@example.test>
+Subject: Bug: uppercase ADMIN role is denied
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+The administrator check appears case-sensitive and denies an uppercase role.
+
+Steps to reproduce:
+1. Start fixture-app 1.0.
+2. Call may_open_admin_console with the role ADMIN.
+3. Observe the access decision.
+Expected: ADMIN is accepted as the administrator role.
+Actual: access denied is returned.
+Environment: fixture-app 1.0 on Python 3.12
+

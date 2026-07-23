@@ -1,0 +1,12 @@
+From: Erin Example <erin.customer@example.test>
+To: Support Team <support@example.test>
+Date: Thu, 23 Jul 2026 10:15:00 +0800
+Message-ID: <csv-005@example.test>
+Subject: Feature request: CSV issue export
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Please add support for exporting the sanitized issue list as CSV so our
+reporting workflow can read category, status, and created time.
+

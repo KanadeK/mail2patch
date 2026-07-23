@@ -1,0 +1,31 @@
+From: Casey Example <casey.customer@example.test>
+To: Support Team <support@example.test>
+Date: Thu, 23 Jul 2026 09:40:00 +0800
+Message-ID: <pricing-003@example.test>
+Subject: Bug: pricing tax total loses decimal precision
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mail2patch-pricing-boundary"
+
+--mail2patch-pricing-boundary
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Currency rounding keeps one decimal place, so the displayed tax total is wrong.
+
+Steps to reproduce:
+1. Start fixture-app 1.0.
+2. Calculate pricing for subtotal 11.43 and tax rate 0.08.
+3. Read the returned Decimal total.
+Expected: the tax total is 12.34 with two decimal places.
+Actual: the tax total is 12.3.
+Environment: fixture-app 1.0 on Python 3.12
+
+--mail2patch-pricing-boundary
+Content-Type: application/json; name="calculation.json"
+Content-Disposition: attachment; filename="calculation.json"
+Content-Transfer-Encoding: base64
+
+eyJzdWJ0b3RhbCI6IjExLjQzIiwidGF4X3JhdGUiOiIwLjA4IiwiYWN0dWFsIjoi
+MTIuMyJ9Cg==
+--mail2patch-pricing-boundary--
+

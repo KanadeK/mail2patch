@@ -1,0 +1,26 @@
+[[rules]]
+id = "pagination-window"
+title = "include the complete pagination window"
+keywords = ["pagination", "page 2", "page_size", "charlie", "delta"]
+path = "src/fixture_app/pagination.py"
+before = "return list(items[start : start + page_size - 1])"
+after = "return list(items[start : start + page_size])"
+test_command = ["{python}", "-m", "pytest", "-q", "tests/test_pagination.py"]
+
+[[rules]]
+id = "admin-role-casefold"
+title = "normalize role casing before the administrator check"
+keywords = ["admin", "administrator", "uppercase", "case-insensitive", "access denied"]
+path = "src/fixture_app/access.py"
+before = "return role == \"admin\""
+after = "return role.casefold() == \"admin\""
+test_command = ["{python}", "-m", "pytest", "-q", "tests/test_access.py"]
+
+[[rules]]
+id = "currency-precision"
+title = "round currency totals to two decimal places"
+keywords = ["pricing", "rounding", "decimal", "12.35", "tax total"]
+path = "src/fixture_app/pricing.py"
+before = "return total.quantize(Decimal(\"0.1\"), rounding=ROUND_HALF_UP)"
+after = "return total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)"
+test_command = ["{python}", "-m", "pytest", "-q", "tests/test_pricing.py"]

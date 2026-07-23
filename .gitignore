@@ -1,4 +1,5 @@
 .coverage
+.demo-tmp/
 .env
 .idea/
 .mail2patch/
@@ -12,6 +13,7 @@ __pycache__/
 *.egg-info/
 *.py[cod]
 build/
+demo-output/
 dist/
 dist-release/
 htmlcov/

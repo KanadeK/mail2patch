@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose a focused improvement to the evidence and approval workflow.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: Describe the maintenance decision that is difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Privacy and approval boundary
+      description: Explain how the proposal preserves local redaction and human approval.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Verifiable outcome
+      description: State what a deterministic test should prove.
+    validations:
+      required: true
+

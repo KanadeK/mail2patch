@@ -1,0 +1,36 @@
+name: Bug report
+description: Report reproducible Mail2Patch behavior using synthetic data.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Never attach real customer mail, credentials, tokens, or production logs.
+  - type: input
+    id: version
+    attributes:
+      label: Mail2Patch version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Include commands, sanitized input shape, and observed output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I verified that this report contains no real support data or secrets.
+          required: true
+

@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mail2patch"
+version = "0.1.0"
+description = "Turn support mail into redacted issue drafts, reproducible hypotheses, and approval-gated patch proposals."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "KanadeK" }]
+keywords = ["support", "automation", "issue-triage", "git", "human-in-the-loop"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Framework :: FastAPI",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Bug Tracking",
+]
+dependencies = [
+  "fastapi==0.116.1",
+  "pydantic==2.11.7",
+  "typer==0.16.0",
+  "uvicorn==0.35.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build==1.2.2.post1",
+  "httpx==0.28.1",
+  "mypy==1.17.0",
+  "pip-audit==2.9.0",
+  "pytest==8.4.1",
+  "pytest-cov==6.2.1",
+  "ruff==0.12.5",
+]
+
+[project.scripts]
+mail2patch = "mail2patch.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/KanadeK/mail2patch"
+Issues = "https://github.com/KanadeK/mail2patch/issues"
+Repository = "https://github.com/KanadeK/mail2patch"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["examples/fixture_app"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "scripts"]
+exclude = ["examples/fixture_app"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "e2e: complete user-facing workflows",
+  "integration: filesystem, database, Git, or HTTP boundaries",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["mail2patch"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "if __name__ == .__main__.:",
+]

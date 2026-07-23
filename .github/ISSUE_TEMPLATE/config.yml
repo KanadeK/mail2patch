@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security report
+    url: https://github.com/KanadeK/mail2patch/security/advisories/new
+    about: Report vulnerabilities without exposing sensitive details.
+

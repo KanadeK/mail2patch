@@ -7,9 +7,9 @@ RUN groupadd --system mail2patch \
     && mkdir -p /data /opt/mail2patch/examples/mail \
     && chown -R mail2patch:mail2patch /data /opt/mail2patch
 
-COPY ${MAIL2PATCH_WHEEL} /tmp/mail2patch.whl
-RUN python -m pip install --no-cache-dir /tmp/mail2patch.whl \
-    && rm /tmp/mail2patch.whl
+COPY ${MAIL2PATCH_WHEEL} /tmp/mail2patch-0.1.0-py3-none-any.whl
+RUN python -m pip install --no-cache-dir /tmp/mail2patch-0.1.0-py3-none-any.whl \
+    && rm /tmp/mail2patch-0.1.0-py3-none-any.whl
 
 COPY --chown=mail2patch:mail2patch examples/mail/ /opt/mail2patch/examples/mail/
 

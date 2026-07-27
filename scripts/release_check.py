@@ -34,6 +34,14 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _release_output(repository: Path) -> Path:
+    configured = os.environ.get("MAIL2PATCH_RELEASE_DIR", "dist-release")
+    output = (repository / configured).resolve()
+    if output.parent != repository or output.is_symlink():
+        raise RuntimeError("MAIL2PATCH_RELEASE_DIR must name a real project-root directory")
+    return output
+
+
 def _check_versions(repository: Path) -> None:
     pyproject = tomllib.loads((repository / "pyproject.toml").read_text(encoding="utf-8"))
     project_version = str(pyproject["project"]["version"])
@@ -106,7 +114,7 @@ def _check_authors(repository: Path) -> None:
 
 
 def _check_assets(repository: Path) -> None:
-    output = repository / "dist-release"
+    output = _release_output(repository)
     expected = {
         f"mail2patch-{__version__}-py3-none-any.whl",
         f"mail2patch-{__version__}.tar.gz",

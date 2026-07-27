@@ -15,7 +15,9 @@ __pycache__/
 build/
 demo-output/
 dist/
+dist-*/
 dist-release/
+dist-release-*/
 htmlcov/
 site/
 test-results/

@@ -13,6 +13,14 @@ from pathlib import Path
 from mail2patch import __version__
 
 
+def _configured_directory(project_root: Path, variable: str, default_name: str) -> Path:
+    configured = os.environ.get(variable, default_name)
+    output = (project_root / configured).resolve()
+    if output.parent != project_root or output.is_symlink():
+        raise RuntimeError(f"{variable} must name a real directory directly under the project root")
+    return output
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -22,9 +30,7 @@ def _sha256(path: Path) -> str:
 
 
 def _safe_output(project_root: Path) -> Path:
-    output = (project_root / "dist-release").resolve()
-    if output.parent != project_root or output.is_symlink():
-        raise RuntimeError("release output must be a real dist-release directory")
+    output = _configured_directory(project_root, "MAIL2PATCH_RELEASE_DIR", "dist-release")
     if output.exists():
         shutil.rmtree(output)
     output.mkdir()
@@ -32,7 +38,7 @@ def _safe_output(project_root: Path) -> Path:
 
 
 def _copy_distributions(project_root: Path, output: Path) -> tuple[Path, Path]:
-    dist = project_root / "dist"
+    dist = _configured_directory(project_root, "MAIL2PATCH_DIST_DIR", "dist")
     wheel_matches = tuple(dist.glob(f"mail2patch-{__version__}-py3-none-any.whl"))
     sdist_matches = tuple(dist.glob(f"mail2patch-{__version__}.tar.gz"))
     if len(wheel_matches) != 1 or len(sdist_matches) != 1:

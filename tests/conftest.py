@@ -24,7 +24,11 @@ def fixed_clock() -> Callable[[], datetime]:
 def fixture_repo(tmp_path: Path, project_root: Path) -> Path:
     source = project_root / "examples" / "fixture_app"
     destination = tmp_path / "fixture-repository"
-    shutil.copytree(source, destination)
+    shutil.copytree(
+        source,
+        destination,
+        ignore=shutil.ignore_patterns(".pytest_cache", "__pycache__", "*.pyc"),
+    )
 
     commands = (
         ("init", "-b", "main"),

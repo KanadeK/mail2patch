@@ -198,7 +198,7 @@ python -m pytest -q --cov=src --cov-report=term-missing --cov-fail-under=80
 python -m build
 ```
 
-The v0.1.0 local gate records **28 passing tests** and **82.15% branch-aware
+The v0.1.0 local gate records **30 passing tests** and **82.01% branch-aware
 source coverage** on Python 3.12.13. Tests include unit, real mail/file, SQLite,
 temporary Git, CLI, FastAPI, privacy, invalid input, network failure, audit
 tampering, and three complete end-to-end paths. See

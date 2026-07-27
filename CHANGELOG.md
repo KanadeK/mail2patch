@@ -19,7 +19,11 @@ Semantic Versioning.
   bilingual documentation, packaging, and release automation.
 - Harden the release marker scan with regression coverage for valid GitHub Issue
   Form hint schema keys.
-- Validate 28 unit/integration/end-to-end tests at 82.15% branch-aware coverage.
+- Upgrade FastAPI, Starlette, pytest, and pytest-cov to versions that clear the
+  release dependency-audit findings.
+- Isolate Windows verification build and pytest scratch paths from inherited
+  workspace caches and non-UTF-8 child-process output.
+- Validate 30 unit/integration/end-to-end tests at 82.01% branch-aware coverage.
 
 [Unreleased]: https://github.com/KanadeK/mail2patch/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/KanadeK/mail2patch/releases/tag/v0.1.0

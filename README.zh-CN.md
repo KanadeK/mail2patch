@@ -183,7 +183,7 @@ python -m pytest -q --cov=src --cov-report=term-missing --cov-fail-under=80
 python -m build
 ```
 
-v0.1.0 本地门槛为 **28 tests passed**、**82.15% 分支感知源码覆盖率**
+v0.1.0 本地门槛为 **30 tests passed**、**82.01% 分支感知源码覆盖率**
 （Python 3.12.13）。覆盖单元、真实邮件/文件、SQLite、临时 Git、CLI、
 FastAPI、隐私、无效输入、网络失败、审计篡改和 3 条完整 E2E。详见
 [基准](docs/BENCHMARK.md)。

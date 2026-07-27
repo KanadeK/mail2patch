@@ -36,6 +36,8 @@ jobs:
           test "${GITHUB_REF_NAME}" = "v$(python -c 'import mail2patch; print(mail2patch.__version__)')"
       - name: Run full quality gate
         run: python scripts/verify.py
+      - name: Build distributions for release packaging
+        run: python -m build
       - name: Generate actual offline demo
         run: python scripts/demo.py
       - name: Package and smoke-test assets
